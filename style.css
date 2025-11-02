@@ -1,0 +1,391 @@
+/* --- Importação da Fonte --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to right bottom, #e0f2f7, #ffffff); /* Gradiente suave */
+  color: #333;
+  line-height: 1.6;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 70px; /* Mais espaço */
+}
+
+header h1 {
+  font-size: 2.8rem; /* Título maior */
+  font-weight: 700; /* Mais negrito */
+  color: #1a5276; /* Azul escuro */
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 1.2rem;
+  color: #555;
+}
+
+/* --- Estrutura da Timeline --- */
+.timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+/* Linha central */
+.timeline::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  background: #bbdefb; /* Azul claro suave */
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -2px;
+}
+
+.timeline-item {
+  padding: 20px 40px;
+  position: relative;
+  width: 50%;
+}
+
+/* Círculo na linha central */
+.timeline-item::after {
+  content: '';
+  position: absolute;
+  width: 22px; /* Ligeiramente maior */
+  height: 22px;
+  background: #fff;
+  border: 4px solid #a8dadc; /* Azul/verde suave */
+  top: 30px;
+  border-radius: 50%;
+  z-index: 1;
+  transition: all 0.3s ease-in-out; /* Transição para hover */
+  cursor: pointer;
+}
+
+.timeline-item.left { left: 0; }
+.timeline-item.right { left: 50%; }
+
+.timeline-item.left::after { right: -11px; } /* Ajuste de posição */
+.timeline-item.right::after { left: -11px; }
+
+.timeline-item:hover::after {
+  transform: scale(1.25); /* Mais destaque no hover */
+  box-shadow: 0 0 10px rgba(168, 218, 220, 0.7);
+}
+
+/* --- Card de Conteúdo --- */
+.timeline-item .content {
+  padding: 20px 25px; /* Padding ajustado */
+  background: #fff;
+  border-radius: 12px; /* Bordas mais arredondadas */
+  position: relative;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.07); /* Sombra mais suave e espalhada */
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+  border: 1px solid #e0e0e0; /* Borda sutil */
+}
+
+/* Efeito "lift" no hover do card */
+.timeline-item .content:hover {
+  transform: translateY(-8px); /* Levanta mais */
+  box-shadow: 0 15px 30px rgba(0,0,0,0.12); /* Sombra mais pronunciada */
+}
+
+/* Seta apontando para a linha */
+.timeline-item .content::after {
+  content: '';
+  position: absolute;
+  top: 28px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.timeline-item.left .content::after {
+  right: -10px;
+  border-width: 10px 0 10px 10px;
+  border-color: transparent transparent transparent #fff; /* Cor do fundo do card */
+}
+
+.timeline-item.right .content::after {
+  left: -10px;
+  border-width: 10px 10px 10px 0;
+  border-color: transparent #fff transparent transparent; /* Cor do fundo do card */
+}
+
+/* Estilo do Texto no Card */
+.timeline-item.left .content { text-align: right; }
+.timeline-item.right .content { text-align: left; }
+
+.content h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #2c3e50; /* Azul escuro */
+}
+.content p {
+  font-size: 1rem;
+  color: #7f8c8d; /* Cinza médio */
+}
+
+
+/* Cores das Categorias */
+.familiar::after { border-color: #ffb3ba; } /* Rosa claro */
+.profissional::after { border-color: #a2d2ff; } /* Azul claro */
+.metas::after { border-color: #baffc9; } /* Verde menta */
+.infancia::after { border-color: #ffdfba; } /* Pêssego */
+.tecnologia::after { border-color: #cbb3ff; } /* Roxo claro (nova categoria) */
+.amigos::after { border-color: #ffffba; } /* Amarelo claro (nova categoria) */
+.educacao::after { border-color: #ffc2df; } /* Rosa */
+
+
+.timeline-item.familiar:hover::after { background: #ffb3ba; }
+.timeline-item.profissional:hover::after { background: #a2d2ff; }
+.timeline-item.metas:hover::after { background: #baffc9; }
+.timeline-item.infancia:hover::after { background: #ffdfba; }
+.timeline-item.tecnologia:hover::after { background: #cbb3ff; }
+.timeline-item.amigos:hover::after { background: #ffffba; }
+.timeline-item.educacao:hover::after { background: #ffc2df; }
+
+/* --- Modal (Layout Lado a Lado com Galeria) --- */
+.modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.65); /* Fundo mais escuro para destaque */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  backdrop-filter: blur(5px); /* Efeito de desfoque no fundo */
+}
+
+.modal.hidden { display: none; }
+
+.modal-content {
+  background: #fff;
+  padding: 35px; /* Mais padding */
+  border-radius: 15px; /* Bordas mais arredondadas */
+  max-width: 950px; /* Modal mais largo */
+  width: 90%;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2); /* Sombra mais forte */
+  animation: fadeIn 0.4s ease-out; /* Animação mais suave */
+  position: relative;
+  overflow: hidden; /* Para garantir que as imagens não vazem */
+}
+
+.modal-body {
+  display: flex;
+  gap: 30px; /* Mais espaço entre as colunas */
+}
+
+/* Galeria de Imagens */
+.image-gallery {
+  position: relative;
+  width: 50%; /* Imagem ocupa 50% */
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden; /* Garante que a imagem siga o border-radius */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+#modalImg {
+  width: 100%;
+  height: 350px; /* Altura fixa para as imagens */
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease-in-out; /* Transição para a imagem */
+}
+
+/* Botões de navegação da galeria */
+.nav-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5); /* Fundo semi-transparente */
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-size: 1.5rem;
+  border-radius: 5px;
+  transition: background 0.3s ease;
+  z-index: 10; /* Para ficar acima da imagem */
+}
+
+.nav-button:hover {
+  background: rgba(0,0,0,0.8);
+}
+
+#prevImg { left: 10px; }
+#nextImg { right: 10px; }
+
+/* Contador de imagens */
+.image-counter {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.6);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  z-index: 10;
+}
+
+/* Conteúdo de Texto do Modal */
+.modal-text-content {
+  width: 50%; /* Texto ocupa os outros 50% */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 15px; /* Espaço para o botão fechar */
+}
+
+#modalTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #1a5276;
+}
+#modalDate {
+  font-size: 1.1rem;
+  color: #7f8c8d;
+  margin-bottom: 20px;
+}
+#modalText {
+  font-size: 1.15rem;
+  color: #444;
+  line-height: 1.7;
+}
+
+.close {
+  position: absolute;
+  top: 20px; right: 25px;
+  font-size: 38px; /* Botão maior */
+  font-weight: 300; /* Mais leve */
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #a0a0a0; /* Cor suave */
+  transition: color 0.2s, transform 0.2s;
+  z-index: 10; /* Garante que está acima de tudo */
+}
+.close:hover {
+  color: #333;
+  transform: rotate(90deg); /* Pequena animação */
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* --- Responsividade --- */
+@media screen and (max-width: 900px) {
+  .modal-content {
+    max-width: 700px;
+    padding: 25px;
+  }
+  #modalImg {
+    height: 280px;
+  }
+  #modalTitle {
+    font-size: 1.8rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  /* Timeline vira linha única na esquerda */
+  .timeline::after { left: 20px; }
+  .timeline-item { width: 100%; padding-left: 50px; padding-right: 15px; }
+  .timeline-item::after { left: 11px; }
+  
+  .timeline-item.left,
+  .timeline-item.right { left: 0; }
+  
+  .timeline-item .content,
+  .timeline-item.left .content,
+  .timeline-item.right .content {
+    text-align: left;
+  }
+
+  .timeline-item.left .content::after,
+  .timeline-item.right .content::after {
+    left: -10px;
+    right: auto;
+    border-width: 10px 10px 10px 0;
+    border-color: transparent #fff transparent transparent;
+  }
+
+  /* Modal responsivo: empilha as colunas */
+  .modal-body {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .image-gallery,
+  #modalImg,
+  .modal-text-content {
+    width: 100%;
+  }
+
+  #modalImg {
+    height: 250px; /* Altura menor no mobile */
+  }
+
+  .modal-content {
+    padding: 20px;
+  }
+
+  #modalTitle {
+    font-size: 1.6rem;
+  }
+  #modalDate {
+    font-size: 0.95rem;
+  }
+  #modalText {
+    font-size: 1rem;
+  }
+
+  .close {
+    font-size: 32px;
+    top: 15px; right: 20px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  header h1 {
+    font-size: 2rem;
+  }
+  header p {
+    font-size: 1rem;
+  }
+  .timeline-item .content {
+    padding: 15px 20px;
+  }
+  .content h3 {
+    font-size: 1.2rem;
+  }
+  .content p {
+    font-size: 0.85rem;
+  }
+  .modal-content {
+    padding: 15px;
+  }
+  #modalImg {
+    height: 180px;
+  }
+}
